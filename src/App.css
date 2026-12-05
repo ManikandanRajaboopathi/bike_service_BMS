@@ -1,0 +1,275 @@
+/* ─── App shell ────────────────────────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Header ───────────────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  height: 56px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  -webkit-app-region: drag; /* make header draggable in Electron */
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  -webkit-app-region: no-drag;
+}
+
+.app-header__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.app-header__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.app-header__badge {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface-alt);
+  padding: 2px 10px;
+  border-radius: 999px;
+  -webkit-app-region: no-drag;
+}
+
+/* ─── Main ─────────────────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6);
+}
+
+/* ─── Hero card ────────────────────────────────────────────────────────────── */
+.hero-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-12);
+  text-align: center;
+  max-width: 680px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-card__heading {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+  position: relative;
+}
+
+.hero-card__sub {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-8);
+  position: relative;
+}
+
+/* ─── Status grid ──────────────────────────────────────────────────────────── */
+.status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  position: relative;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-primary-soft);
+  border: 1px solid rgba(99,102,241,.3);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.status-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.status-item__icon { font-size: 1rem; }
+.status-item__label { white-space: nowrap; }
+
+.status-item__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* ─── Info grid ────────────────────────────────────────────────────────────── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  max-width: 680px;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+.info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  text-align: center;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+  cursor: default;
+}
+
+.info-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+.info-card__icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.info-card__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+  font-family: var(--font-mono);
+}
+
+.info-card__desc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────────────── */
+.app-footer {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ── Global Popup & Form Input Overrides ──────────────────────────────────── */
+/* 1. All Popup/Modal headers have dark red gradient */
+.w-modal__header,
+.sell-modal__header,
+.yard-drawer__header,
+.bikes-drawer__header,
+.backup-modal__header,
+.invoice-modal__header,
+.sales-print-header,
+.stock-print-header,
+.add-bike-card__header {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%) !important;
+  color: #ffffff !important;
+}
+
+/* 2. All Popup/Modal container corner radius MUST be 5px */
+.w-modal,
+.sell-modal,
+.bikes-confirm-modal,
+.yard-confirm-modal,
+.yard-drawer,
+.bikes-drawer,
+.backup-modal,
+.invoice-modal,
+.sales-print-modal,
+.stock-print-modal,
+.bike-success-modal,
+.yard-kpi-card,
+.yard-table-wrap,
+.all-bikes-kpi-card,
+.all-bikes-filterbar,
+.all-bikes-table-wrap {
+  border-radius: 5px !important;
+}
+
+/* 3. All Form Input Labels font-size MUST be 0.7rem */
+.w-form-label,
+.w-form-group label,
+.bk-form-label,
+.sell-modal label,
+.yard-form-label,
+.add-bike-form-label,
+.backup-modal label,
+.login-label,
+.w-modal label {
+  font-size: 0.7rem !important;
+}
+
+/* 4. All Input, Select, Textarea corner radius MUST be 3px */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+input[type="password"],
+select,
+textarea,
+.w-form-input,
+.w-form-select,
+.w-input,
+.w-select,
+.w-textarea,
+.sell-input,
+.sell-select,
+.sell-textarea,
+.bk-form-input,
+.bk-form-select,
+.bk-form-textarea,
+.yard-form-input,
+.yard-select,
+.yard-form-textarea,
+.add-bike-input,
+.add-bike-select,
+.add-bike-textarea {
+  border-radius: 3px !important;
+}
+

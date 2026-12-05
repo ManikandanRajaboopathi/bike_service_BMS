@@ -1,0 +1,275 @@
+/* ── Sales Report Print Modal Styles ────────────────────────────────── */
+.sales-print-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.sales-print-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 960px;
+  border-radius: 5px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sales-print-header {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e293b;
+}
+
+.sales-print-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sales-print-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sales-btn-print {
+  padding: 8px 18px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  transition: all 0.15s ease;
+}
+
+.sales-btn-print:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+}
+
+.sales-btn-close {
+  padding: 8px 12px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sales-btn-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Printable Paper Content ────────────────────────────────────────────── */
+.sales-print-body {
+  padding: 32px;
+  background: #f8fafc;
+  overflow-x: auto;
+}
+
+.sales-paper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.sales-paper-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.sales-paper-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sales-paper-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.sales-paper-heading h1 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin: 0;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.sales-paper-heading p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.sales-paper-meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.sales-paper-meta strong {
+  color: #0f172a;
+}
+
+/* Summary Grid */
+.sales-summary-bar {
+  display: flex;
+  gap: 16px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Printable Table */
+.sales-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.sales-print-table thead,
+.sales-print-thead {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%) !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.sales-print-table th {
+  background: transparent !important;
+  color: #ffffff;
+  font-size: 0.70rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.sales-print-table td {
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.sales-print-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.sales-paper-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.sales-signature-box {
+  text-align: center;
+  border-top: 1px solid #0f172a;
+  width: 180px;
+  padding-top: 6px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── Print Media Query ─────────────────────────────────────────────────── */
+@media print {
+  #root,
+  .add-bike-toast,
+  .sales-print-header {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .sales-print-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .sales-print-modal {
+    position: static !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .sales-print-body {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .sales-paper {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10mm !important;
+  }
+}

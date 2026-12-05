@@ -1,0 +1,62 @@
+{
+  "name": "second-hand-bike-management",
+  "version": "1.0.0",
+  "description": "Second Hand Bike Management Desktop Application",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:win": "electron-vite build && electron-builder --win --dir",
+    "build:win32": "electron-vite build && electron-builder --win --ia32 --dir && powershell -Command \"Compress-Archive -Path 'dist/win-ia32-unpacked/*' -DestinationPath 'dist/Sri-Natchiyar-Bikes-Management-Windows-32bit.zip' -Force\" && npm run rebuild",
+    "build:win64": "electron-vite build && electron-builder --win --x64 --dir",
+    "preview": "electron-vite preview",
+    "lint": "eslint .",
+    "rebuild": "npx electron-rebuild -f -w better-sqlite3"
+  },
+  "build": {
+    "appId": "com.srinatchiyar.bikemanagement",
+    "productName": "Sri Natchiyar Bikes Management",
+    "icon": "public/images/logo.png",
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "public/**/*",
+      "database/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*"
+    ],
+    "win": {
+      "icon": "public/images/logo.png",
+      "target": "dir",
+      "sign": null
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

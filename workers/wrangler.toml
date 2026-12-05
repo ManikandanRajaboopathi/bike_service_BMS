@@ -1,0 +1,36 @@
+
+# Worker project configuration
+
+name = "bike-management-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Personal Cloudflare account
+account_id = "c1ccb740fef385fafca1d2968456c20f"
+
+# KV Namespace
+[kv_namespaces]
+binding = "SESSIONS_KV"
+id = "02fbecc01cc548e3a28e5af39d6a2c30"
+preview_id = "361d58e9613744ca971aa01631279270"
+
+# Image Cloudinary bucket
+[[images]]
+binding = "IMAGES_CLOUDINARY"
+bucket = "bike-images"
+
+[env]
+CLOUDINARY_API_KEY = "443221395138674"
+CLOUDINARY_API_SECRET = ""
+IMAGES_R2 = false
+CF_API_TOKEN = ""
+CF_ACCOUNT_ID = "c1ccb740fef385fafca1d2968456c20f"
+CLOUDFINANCE_CLOUDNAME = "bike-images"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "bike-management"
+database_id = "5fa85966-6778-4678-884d-3f7cd69d41c2"
+migrations_dir = "src/db/migrations"

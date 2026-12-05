@@ -1,0 +1,674 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+.workers-page {
+  padding: 24px 32px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* ── Topbar ───────────────────────────────────────────────────────────────── */
+.workers-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.workers-topbar__title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workers-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── KPI Cards ───────────────────────────────────────────────────────────── */
+.workers-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.workers-kpi-card {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.workers-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.workers-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.workers-kpi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.workers-kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.workers-kpi-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+/* ── Tabs Navigation ─────────────────────────────────────────────────────── */
+.workers-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 2px;
+}
+
+.workers-tab-btn {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 3px 3px 0 0;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.workers-tab-btn:hover {
+  color: #c11323;
+}
+
+.workers-tab-btn--active {
+  color: #c11323;
+  background: #fff1f1;
+}
+
+.workers-tab-btn--active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #c11323;
+  border-radius: 3px 3px 0 0;
+}
+
+/* ── Main Buttons ────────────────────────────────────────────────────────── */
+.btn-primary-blue {
+  background: #c11323;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-primary-blue:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* ── Table Styling (Matching BikesPage.css exactly) ────────────────────── */
+.workers-table-wrap {
+  background: #ffffff;
+  border-radius: 5px;
+  border: 1px solid #f0f4f8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.07), 0 4px 16px rgba(15, 23, 42, 0.05);
+  overflow-x: auto;
+}
+
+.workers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.workers-table th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #f8fafc;
+  border-bottom: 1.5px solid #f0f4f8;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.workers-table tr {
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.15s ease;
+}
+
+.workers-table tr:last-child {
+  border-bottom: none;
+}
+
+.workers-table tr:hover {
+  background: #f0f6ff;
+}
+
+.workers-table td {
+  padding: 12px 16px;
+  font-size: 0.845rem;
+  color: #334155;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Sticky columns for Workers Table */
+.workers-th--sticky-left,
+.workers-td--sticky-left {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #ffffff;
+  box-shadow: 3px 0 8px rgba(15, 23, 42, 0.04);
+}
+
+.workers-th--sticky-left {
+  z-index: 3;
+  background: #f8fafc;
+}
+
+.workers-th--actions,
+.workers-td--actions {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: #ffffff;
+  box-shadow: -4px 0 10px rgba(15, 23, 42, 0.06);
+}
+
+.workers-th--actions {
+  z-index: 3;
+  background: #f8fafc;
+}
+
+.workers-table tr:hover .workers-td--sticky-left,
+.workers-table tr:hover .workers-td--actions {
+  background: #f0f6ff;
+}
+
+/* Role Badges */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: none;
+}
+
+.role-badge--owner {
+  background: #fef3c7;
+  color: #b45309;
+  border: none;
+}
+
+.role-badge--sales {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: none;
+}
+
+.role-badge--mechanic {
+  background: #ffedd5;
+  color: #c2410c;
+  border: none;
+}
+
+.role-badge--yard {
+  background: #f3e8ff;
+  color: #7e22ce;
+  border: none;
+}
+
+.role-badge--driver {
+  background: #dcfce7;
+  color: #15803d;
+  border: none;
+}
+
+.role-badge--helper {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+}
+
+/* Status Pill */
+.status-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: none;
+}
+
+.status-pill--active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-pill--inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Attendance Buttons */
+.att-btn {
+  padding: 6px 14px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.att-btn:hover {
+  background: #f8fafc;
+}
+
+.att-btn--present {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+.att-btn--present:hover {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+.att-btn--half {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.att-btn--half:hover {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #d97706;
+}
+
+.att-btn--permission {
+  background: #f3e8ff;
+  color: #7e22ce;
+  border-color: #d8b4fe;
+}
+
+.att-btn--permission:hover {
+  background: #9333ea;
+  color: #ffffff;
+  border-color: #9333ea;
+}
+
+.att-btn--absent {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.att-btn--absent:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* ── Worker Action Icon Buttons (Exact Stock Page Style: Icon-only, No Border, 30x30px, 2px radius) ── */
+.workers-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.workers-icon-btn--payslip {
+  background: #ccfbf1;
+  color: #0f766e;
+  border: none;
+}
+
+.workers-icon-btn--payslip:hover {
+  background: #0d9488;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.workers-icon-btn--edit {
+  background: #fef3c7;
+  color: #b45309;
+  border: none;
+}
+
+.workers-icon-btn--edit:hover {
+  background: #d97706;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.workers-icon-btn--delete {
+  background: #fecdd3;
+  color: #be123c;
+  border: none;
+}
+
+.workers-icon-btn--delete:hover {
+  background: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ── Reason Tooltip ───────────────────────────────────────────────────────── */
+.reason-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.reason-tooltip-icon {
+  font-size: 1.05rem;
+  color: #ea580c;
+  cursor: pointer;
+  padding: 3px 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #fff7ed;
+  border: 1px solid #ffedd5;
+  transition: all 0.15s ease;
+}
+
+.reason-tooltip-icon:hover {
+  transform: scale(1.08);
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.reason-tooltip-popup {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: normal;
+  min-width: 180px;
+  max-width: 280px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.reason-tooltip-popup::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #0f172a transparent transparent transparent;
+}
+
+.reason-tooltip-wrap:hover .reason-tooltip-popup {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Preset reason chips */
+.reason-chip {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reason-chip:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+.reason-chip--selected {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+/* ── Modals ───────────────────────────────────────────────────────────────── */
+.w-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.w-modal {
+  background: #ffffff;
+  border-radius: 5px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: wModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.w-modal__header {
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.w-modal__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.w-modal__body {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.w-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.w-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.w-form-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.w-form-input,
+.w-form-select {
+  padding: 10px 14px;
+  border-radius: 3px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: #0f172a;
+  transition: border-color 0.15s ease;
+}
+
+.w-form-input:focus,
+.w-form-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.w-modal__footer {
+  padding: 16px 24px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Payslip Modal Box */
+.payslip-box {
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+}
+
+.payslip-head {
+  text-align: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.payslip-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+.payslip-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.payslip-row:last-child {
+  border-bottom: none;
+}
+
+.payslip-total {
+  background: #f0fdf4;
+  border: 1.5px solid #16a34a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #15803d;
+}

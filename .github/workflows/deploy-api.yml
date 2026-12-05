@@ -1,0 +1,47 @@
+# Deploy API Worker to Cloudflare Workers
+name: Deploy API Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'workers/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy to Cloudflare Workers
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+        working-directory: ./workers
+
+      - name: Generate types
+        run: bun run cf-typegen
+        working-directory: ./workers
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          workingDirectory: ./workers
+          command: deploy
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_CLOUDINARY_API_KEY: ${{ secrets.CF_CLOUDINARY_API_KEY }}
+          CF_CLOUDINARY_SECRET: ${{ secrets.CF_CLOUDINARY_SECRET }}
+          CF_CLOUDNAME: ${{ secrets.CLOUDFINANCE_CLOUDNAME }}

@@ -1,0 +1,285 @@
+/* ── Expenses Print Modal Overlay & Window Styles ────────────────────────── */
+.expenses-print-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.expenses-print-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 980px;
+  border-radius: 5px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.expenses-print-header {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1e293b;
+}
+
+.expenses-print-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expenses-print-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expenses-btn-print {
+  padding: 8px 18px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+  transition: all 0.15s ease;
+}
+
+.expenses-btn-print:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+}
+
+.expenses-btn-close {
+  padding: 8px 12px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expenses-btn-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Printable Paper Content ────────────────────────────────────────────── */
+.expenses-print-body {
+  padding: 32px;
+  background: #f8fafc;
+  overflow-x: auto;
+}
+
+.expenses-paper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 36px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+}
+
+.expenses-paper-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.expenses-paper-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.expenses-paper-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.expenses-paper-heading h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.expenses-paper-heading p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.expenses-paper-meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.expenses-paper-meta strong {
+  color: #0f172a;
+}
+
+/* Summary Bar */
+.expenses-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  color: #334155;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Printable Table */
+.expenses-print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 0.8rem;
+}
+
+.expenses-print-thead tr {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+}
+
+.expenses-print-thead th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.70rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.expenses-print-thead th:last-child {
+  border-right: none;
+}
+
+.expenses-print-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.expenses-print-table td:last-child {
+  border-right: none;
+}
+
+.expenses-print-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Footer / Signature */
+.expenses-paper-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.expenses-signature-box {
+  border-top: 1.5px dashed #0f172a;
+  padding-top: 6px;
+  width: 180px;
+  text-align: center;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ── Print Media Queries ────────────────────────────────────────────────── */
+@media print {
+  #root,
+  .add-bike-toast,
+  .expenses-print-header {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .expenses-print-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .expenses-print-modal {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .expenses-print-body {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .expenses-paper {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10mm !important;
+  }
+}

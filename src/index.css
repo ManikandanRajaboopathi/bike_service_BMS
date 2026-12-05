@@ -1,0 +1,24 @@
+/* Global Table Helper Styles */
+.text-end,
+.price-col,
+.bikes-th--right,
+.bikes-td--right,
+.yard-th--right,
+.yard-td--right,
+.all-bikes-th--right,
+.all-bikes-td--right,
+.workers-th--right,
+.workers-td--right,
+.exp-th--right,
+.exp-td--right {
+  text-align: right !important;
+}
+
+/* Make Registration Number bold like Bike Name across all tables */
+.bikes-td--mono,
+.yard-td--mono,
+.all-bikes-td.yard-td--mono,
+.reg-no-text {
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}

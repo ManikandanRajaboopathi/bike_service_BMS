@@ -1,0 +1,950 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   ADD BIKE PAGE — Full layout styles
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page shell ─────────────────────────────────────────────────────────── */
+.add-bike-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 28px 32px 40px;
+  gap: 24px;
+  box-sizing: border-box;
+  background: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-y: auto;
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+.add-bike-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.add-bike-back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+
+.add-bike-back-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28);
+  transform: translateX(-2px);
+}
+
+.add-bike-topbar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.add-bike-topbar__title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add-bike-topbar__icon {
+  color: #1d4ed8;
+  font-size: 1.2rem;
+}
+
+.add-bike-topbar__yard {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-bike-topbar__yard i {
+  color: #dc2626;
+}
+
+/* ── Form card ──────────────────────────────────────────────────────────── */
+.add-bike-card {
+  background: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07), 0 6px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid #f0f4f8;
+  overflow: hidden;
+}
+
+.add-bike-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+}
+
+.add-bike-card__header-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.add-bike-card__header-text h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.add-bike-card__header-text p {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* ── Form body ──────────────────────────────────────────────────────────── */
+.add-bike-form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Section ────────────────────────────────────────────────────────────── */
+.add-bike-section {
+  margin-bottom: 28px;
+}
+
+.add-bike-section__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-bike-section__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #f0f4f8;
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────────── */
+.add-bike-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.add-bike-grid--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* ── Form Group ─────────────────────────────────────────────────────────── */
+.add-bike-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.add-bike-form-group--span2 {
+  grid-column: 1 / -1;
+}
+
+.add-bike-form-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-bike-form-label .required {
+  color: #dc2626;
+  font-size: 0.85em;
+}
+
+/* ── Input / Select / Textarea ──────────────────────────────────────────── */
+.add-bike-form-input,
+.add-bike-form-select,
+.add-bike-form-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+.add-bike-form-input::placeholder,
+.add-bike-form-textarea::placeholder {
+  color: #b0bec5;
+}
+
+.add-bike-form-input:focus,
+.add-bike-form-select:focus,
+.add-bike-form-textarea:focus {
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.09);
+  background: #ffffff;
+}
+
+.add-bike-form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16'%3E%3Cpath fill='%2394a3b8' d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.add-bike-form-textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+/* ── Radio group ────────────────────────────────────────────────────────── */
+.add-bike-radio-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-bike-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #475569;
+  background: #f8fafc;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.add-bike-radio-label:has(input:checked) {
+  border-color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08);
+}
+
+.add-bike-radio-label input[type="radio"] {
+  accent-color: #1d4ed8;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ── File Upload ────────────────────────────────────────────────────────── */
+.add-bike-file-upload {
+  position: relative;
+}
+
+.add-bike-file-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  border: 2px dashed #bfdbfe;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+  cursor: pointer;
+  transition: all 0.22s ease;
+  text-align: center;
+}
+
+.add-bike-file-drop:hover,
+.add-bike-file-drop.drag-over {
+  border-color: #1d4ed8;
+  background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.06);
+}
+
+.add-bike-file-drop__icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(29, 78, 216, 0.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #1d4ed8;
+}
+
+.add-bike-file-drop__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.add-bike-file-drop__sub {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.add-bike-file-drop__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.add-bike-file-drop__btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.add-bike-file-input {
+  display: none;
+}
+
+/* ── File preview list ──────────────────────────────────────────────────── */
+.add-bike-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.add-bike-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.add-bike-file-item__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.add-bike-file-item__icon--img {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.add-bike-file-item__icon--pdf {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.add-bike-file-item__icon--doc {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.add-bike-file-item__icon--other {
+  background: #fafafa;
+  color: #64748b;
+}
+
+.add-bike-file-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-bike-file-item__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.add-bike-file-item__size {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.add-bike-file-item__remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: #fef2f2;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.add-bike-file-item__remove:hover {
+  background: #dc2626;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+/* ── Input with prefix ──────────────────────────────────────────────────── */
+.add-bike-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.add-bike-input-prefix {
+  position: absolute;
+  left: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  pointer-events: none;
+  user-select: none;
+}
+
+.add-bike-input-wrap .add-bike-form-input {
+  padding-left: 30px;
+}
+
+/* ── Actions ────────────────────────────────────────────────────────────── */
+.add-bike-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #f0f4f8;
+  margin-top: 4px;
+}
+
+.add-bike-btn-cancel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.add-bike-btn-cancel:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.add-bike-btn-submit {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: none;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.32);
+  transition: opacity 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.add-bike-btn-submit:hover {
+  opacity: 0.92;
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.42);
+  transform: translateY(-1px);
+}
+
+.add-bike-btn-submit:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── Success Toast ──────────────────────────────────────────────────────── */
+.add-bike-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Inter', system-ui, sans-serif;
+  animation: toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.add-bike-toast--success {
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 8px 28px rgba(22, 163, 74, 0.35);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Success Alert Modal ────────────────────────────────────────────────── */
+.bike-success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: overlay-in 0.22s ease;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.bike-success-modal {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 44px 40px 36px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  animation: modal-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.75) translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bike-success-icon-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  animation: ring-pulse 0.6s ease 0.2s both;
+  box-shadow: 0 0 0 12px rgba(16, 185, 129, 0.1);
+}
+
+@keyframes ring-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.bike-success-icon-ring i {
+  font-size: 2.6rem;
+  color: #16a34a;
+  animation: check-draw 0.4s ease 0.35s both;
+}
+
+@keyframes check-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.bike-success-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.bike-success-subtitle {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 28px;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.bike-success-ok-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 44px;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.97rem;
+  font-weight: 700;
+  font-family: 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.38);
+  letter-spacing: 0.01em;
+}
+
+.bike-success-ok-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.5);
+}
+
+.bike-success-ok-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .add-bike-page {
+    padding: 16px 16px 32px;
+  }
+
+  .add-bike-form {
+    padding: 20px;
+  }
+
+  .add-bike-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-bike-grid--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bike-success-modal {
+    padding: 36px 24px 28px;
+  }
+
+  .add-bike-photos-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .add-bike-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .add-bike-actions {
+    flex-direction: column;
+  }
+
+  .add-bike-btn-cancel,
+  .add-bike-btn-submit {
+    flex: unset;
+    width: 100%;
+  }
+
+  .add-bike-photos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Bike Photos Grid ───────────────────────────────────────────────────── */
+.add-bike-photos-hint {
+  font-size: 0.83rem;
+  color: #64748b;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.add-bike-photos-hint i {
+  color: #1d4ed8;
+}
+
+.add-bike-photos-hint strong {
+  color: #1d4ed8;
+}
+
+.add-bike-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.add-bike-photo-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-bike-photo-slot__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.01em;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Drop zone */
+.add-bike-photo-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 12px;
+  border: 2px dashed #bfdbfe;
+  border-radius: 14px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+  min-height: 130px;
+}
+
+.add-bike-photo-drop:hover,
+.add-bike-photo-drop.drag-over {
+  background: #f0f9ff;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.07);
+}
+
+.add-bike-photo-drop__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: transform 0.2s ease;
+}
+
+.add-bike-photo-drop:hover .add-bike-photo-drop__icon,
+.add-bike-photo-drop.drag-over .add-bike-photo-drop__icon {
+  transform: scale(1.1);
+}
+
+.add-bike-photo-drop__text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.add-bike-photo-drop__sub {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Preview */
+.add-bike-photo-preview {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+}
+
+.add-bike-photo-preview__img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.add-bike-photo-preview:hover .add-bike-photo-preview__img {
+  transform: scale(1.03);
+}
+
+.add-bike-photo-preview__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 23, 42, 0.65);
+  color: #fff;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+  backdrop-filter: blur(3px);
+  z-index: 2;
+}
+
+.add-bike-photo-preview__remove:hover {
+  background: #dc2626;
+  transform: scale(1.12);
+}
+
+.add-bike-photo-preview__badge {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(22, 163, 74, 0.9);
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  backdrop-filter: blur(3px);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Error */
+.add-bike-photo-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 6px 10px;
+  line-height: 1.4;
+  font-family: 'Inter', system-ui, sans-serif;
+  animation: photo-err-in 0.2s ease;
+}
+
+@keyframes photo-err-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.add-bike-photo-error i {
+  flex-shrink: 0;
+  margin-top: 1px;
+}

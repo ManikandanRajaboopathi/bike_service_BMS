@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+.expenses-page {
+  padding: 24px 32px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+/* ── Topbar ───────────────────────────────────────────────────────────────── */
+.expenses-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.expenses-topbar__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.expenses-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── KPI Grid ───────────────────────────────────────────────────────────── */
+.expenses-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.expenses-kpi-card {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.expenses-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.expenses-kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.expenses-kpi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.expenses-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.expenses-kpi-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+/* ── Category Breakdown Cards Grid ────────────────────────────────────────── */
+.expenses-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.expenses-cat-card {
+  background: #ffffff;
+  border-radius: 5px;
+  padding: 14px 18px;
+  border: 1.5px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+
+.expenses-cat-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.expenses-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.expenses-cat-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.expenses-cat-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.expenses-cat-bar-bg {
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.expenses-cat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* ── Category Badges ─────────────────────────────────────────────────────── */
+.exp-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 5x;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.exp-cat-badge--parts {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.exp-cat-badge--tea {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.exp-cat-badge--eb {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.exp-cat-badge--rent {
+  background: #faf5ff;
+  color: #7e22ce;
+}
+
+.exp-cat-badge--fine {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.exp-cat-badge--renovation {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.exp-cat-badge--water {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.exp-cat-badge--others {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* ── Table Styling ──────────────────────────────────────────────────────── */
+.expenses-table-wrap {
+  background: #ffffff;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  overflow-x: auto;
+}
+
+.expenses-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.expenses-table th {
+  padding: 13px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #f8fafc;
+  border-bottom: 1.5px solid #f0f4f8;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.expenses-table tr {
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.15s ease;
+}
+
+.expenses-table tr:last-child {
+  border-bottom: none;
+}
+
+.expenses-table tr:hover {
+  background: #f0f6ff;
+}
+
+.expenses-table td {
+  padding: 12px 16px;
+  font-size: 0.845rem;
+  color: #334155;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Payment Badges */
+.pay-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pay-mode-badge--cash {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pay-mode-badge--upi {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.pay-mode-badge--bank {
+  background: #faf5ff;
+  color: #7e22ce;
+}
+
+.pay-mode-badge--card {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+/* Preset Chips for Expense Category Modal */
+.exp-chip {
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid #cbd5e1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.exp-chip:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+.exp-chip--selected {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+/* ── Action Buttons (Matching SalesPage / BikesPage style) ──────────────── */
+.bikes-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.bikes-icon-btn--edit {
+  background: #fef3c7;
+  color: #b45309;
+  border: none;
+}
+
+.bikes-icon-btn--edit:hover {
+  background: #d97706;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.bikes-icon-btn--delete {
+  background: #fecdd3;
+  color: #be123c;
+  border: none;
+}
+
+.bikes-icon-btn--delete:hover {
+  background: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1px);
+}

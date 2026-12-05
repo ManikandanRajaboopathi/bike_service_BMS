@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+/* ── Invoice Modal Overlay ─────────────────────────────────────────────────── */
+.invoice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: invFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes invFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.invoice-modal {
+  background: #ffffff;
+  width: 100%;
+  max-width: 860px;
+  max-height: 94vh;
+  border-radius: 5px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.invoice-modal__header {
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.invoice-modal__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.invoice-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.invoice-btn {
+  padding: 9px 18px;
+  border-radius: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.invoice-btn--print {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+.invoice-btn--print:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+}
+
+.invoice-btn--close {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 2px;
+}
+.invoice-btn--close:hover {
+  background: rgba(239, 68, 68, 0.8);
+  color: #ffffff;
+}
+
+.invoice-modal__body {
+  padding: 24px;
+  overflow-y: auto;
+  background: #f1f5f9;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #0f172a;
+}
+
+/* ── Reference Receipt Paper Container ───────────────────────────────────── */
+.bill-paper {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 44px 48px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* Background Watermark Element */
+.bill-watermark-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  max-width: 85%;
+  opacity: 0.07;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.bill-watermark-logo {
+  max-width: 175px;
+  height: auto;
+  filter: grayscale(100%);
+  margin-bottom: 10px;
+}
+
+.bill-watermark-text {
+  font-size: 2.4rem;
+  font-weight: 900;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #0f172a;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.bill-paper-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top Header Bar */
+.bill-top-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 36px;
+}
+
+.bill-top-logo {
+  max-height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+
+.bill-receipt-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-align: right;
+}
+
+.bill-meta-group {
+  text-align: right;
+}
+
+.bill-meta-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 0.86rem;
+  margin-bottom: 4px;
+}
+
+.bill-meta-label {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.bill-meta-val {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* From & Bill To Grid */
+.bill-party-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 36px;
+}
+
+.bill-party-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-party-col--right {
+  text-align: right;
+}
+
+.bill-party-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.bill-party-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.bill-party-sub {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 2px;
+}
+
+/* Electric Blue Table Header */
+.bill-table-wrap {
+  margin-bottom: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bill-table thead,
+.invoice-print-thead {
+  background: linear-gradient(135deg, #3e0404 0%, #951b1b 50%, #5a1010 100%) !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.bill-table th {
+  background: transparent !important;
+  color: #ffffff !important;
+  font-size: 0.70rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 18px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.bill-table td {
+  padding: 16px 18px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.bill-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.bill-item-desc {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.bill-item-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Bottom Grid: Payment instruction on left, Totals on right */
+.bill-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.bill-instruction-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-section-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.bill-instruction-text {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.bill-totals-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+}
+
+.bill-summary-label {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.bill-summary-val {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Highlight Balance Due Box */
+.bill-balance-box {
+  background: #f0f6ff !important;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.bill-balance-label {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bill-balance-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+/* Signature */
+.bill-signature-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 44px;
+}
+
+.bill-signature-img {
+  max-width: 140px;
+  height: auto;
+}
+
+/* ── Print Media Rule ─────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root,
+  .add-bike-toast,
+  .invoice-modal__header,
+  .invoice-modal__actions {
+    display: none !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .invoice-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .invoice-modal {
+    position: static !important;
+    background: #ffffff !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  .invoice-modal__body {
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .bill-paper {
+    position: relative !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    page-break-inside: avoid;
+  }
+
+  .bill-watermark-bg {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(-12deg) !important;
+    display: flex !important;
+    opacity: 0.08 !important;
+    max-width: 85% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bill-table th {
+    background: #0066ff !important;
+    color: #ffffff !important;
+  }
+
+  .bill-balance-box {
+    background: #f0f6ff !important;
+  }
+}

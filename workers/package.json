@@ -1,0 +1,25 @@
+{
+  "name": "bike-management-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy",
+    "deploy:preview": "wrangler deploy --env preview",
+    "db:create": "wrangler d1 create bike-management",
+    "db:migrate": "wrangler d1 migrations apply bike-management --local",
+    "db:migrate:remote": "wrangler d1 migrations apply bike-management --remote",
+    "db:execute": "wrangler d1 execute bike-management --local --file=",
+    "db:execute:remote": "wrangler d1 execute bike-management --remote --file=",
+    "cf-typegen": "wrangler types --env-interface Env"
+  },
+  "devDependencies": {
+    "cloudinary": "^2.11.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "zod": "^3.22.0"
+  }
+}

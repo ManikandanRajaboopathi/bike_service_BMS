@@ -1,0 +1,310 @@
+/* ─── Login Page Layout ────────────────────────────────────────────────────── */
+
+.login-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+/* ─── Left Panel — Full Image ───────────────────────────────────────────────── */
+
+.login-left {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.login-left__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ─── Right Panel ───────────────────────────────────────────────────────────── */
+
+.login-right {
+  width: 460px;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 2.5rem 2rem;
+  overflow-y: auto;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Login Card ────────────────────────────────────────────────────────────── */
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* ─── Logo Image ────────────────────────────────────────────────────────────── */
+
+.login-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-logo-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+.login-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ─── Form Controls ─────────────────────────────────────────────────────────── */
+
+.login-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+.login-input-group {
+  flex-wrap: nowrap;
+}
+
+/* Left icon — rounded left corners */
+.login-input-group .input-group-text:first-child {
+  border-radius: 10px 0 0 10px !important;
+  border-right: none;
+}
+
+/* Right icon (eye) — rounded right corners */
+.login-input-group .input-group-text:last-child {
+  border-radius: 0 10px 10px 0 !important;
+  border-left: none;
+}
+
+/* Input in middle — no radius */
+.login-input-group .form-control {
+  border-radius: 0 !important;
+}
+
+/* Input without eye button (last child) — right corners rounded */
+.login-input-group .form-control:last-child {
+  border-radius: 0 10px 10px 0 !important;
+}
+
+.login-input-icon {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #dc2626;
+  font-size: 1rem;
+}
+
+.login-input {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.9rem;
+  color: #1e293b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input:focus {
+  border-color: #dc2626;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+  outline: none;
+}
+
+.login-eye-btn {
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  transition: color 0.15s ease;
+}
+
+.login-eye-btn:hover {
+  color: #dc2626;
+}
+
+/* ─── Submit Button — RED ───────────────────────────────────────────────────── */
+
+.login-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px;
+  border-radius: 10px;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+}
+
+.login-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+  color: #fff;
+}
+
+.login-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── Footer hint ───────────────────────────────────────────────────────────── */
+
+.login-hint {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Large desktop: ≥ 1200px — default layout (left image + right panel) ── */
+
+/* ── Medium / tablet: 768px – 1199px ─────────────────────────────────────── */
+@media (max-width: 1199px) {
+  .login-right {
+    width: 400px;
+    padding: 2rem 1.5rem;
+  }
+
+  .login-logo-img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .login-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Small tablet / large phone: 576px – 767px ───────────────────────────── */
+@media (max-width: 767px) {
+  .login-wrapper {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  /* Left image: top banner, fixed height */
+  .login-left {
+    flex: none;
+    width: 100%;
+    height: 220px;
+    display: flex !important; /* override d-none d-md-flex */
+  }
+
+  .login-left__image {
+    object-position: center 30%;
+  }
+
+  /* Right panel: full width, no fixed height */
+  .login-right {
+    width: 100%;
+    flex: 1;
+    box-shadow: none;
+    padding: 2rem 1.25rem;
+    align-items: flex-start;
+    padding-top: 2rem;
+  }
+
+  .login-card {
+    max-width: 100%;
+  }
+
+  .login-logo-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+  }
+
+  .login-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* ── Extra small / small phone: < 576px ─────────────────────────────────── */
+@media (max-width: 575px) {
+  .login-left {
+    height: 160px;
+  }
+
+  .login-right {
+    padding: 1.5rem 1rem;
+  }
+
+  .login-logo-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .login-title {
+    font-size: 1.25rem;
+  }
+
+  .login-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .login-input {
+    font-size: 0.85rem;
+  }
+
+  .login-btn {
+    font-size: 0.88rem;
+    padding: 10px;
+  }
+}
+
+/* ── Very small: < 400px ──────────────────────────────────────────────────── */
+@media (max-width: 399px) {
+  .login-left {
+    height: 130px;
+  }
+
+  .login-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+
+  .login-title {
+    font-size: 1.1rem;
+  }
+}
+
+/* ── Short window height — left image stays, form scrolls ────────────────── */
+@media (max-height: 650px) {
+  .login-right {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
